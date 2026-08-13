@@ -1,0 +1,412 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-crimson: var(--crimson);
+  --color-darkred: var(--darkred);
+  --color-glow: var(--glow);
+  --color-surface: var(--surface);
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-condensed: "Bebas Neue", "Space Grotesk", sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.968 0 0);
+  --surface: oklch(0.168 0.008 20);
+  --card: oklch(0.168 0.008 20);
+  --card-foreground: oklch(0.968 0 0);
+  --popover: oklch(0.16 0.008 20);
+  --popover-foreground: oklch(0.968 0 0);
+  --primary: oklch(0.612 0.243 26.5);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.22 0.02 20);
+  --secondary-foreground: oklch(0.968 0 0);
+  --muted: oklch(0.22 0.01 20);
+  --muted-foreground: oklch(0.76 0.005 0);
+  --accent: oklch(0.28 0.05 20);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.612 0.243 26.5);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.612 0.243 26.5);
+  --crimson: oklch(0.24 0.11 22);
+  --darkred: oklch(0.32 0.15 24);
+  --glow: oklch(0.66 0.235 25.5);
+}
+
+/* Base color values kept exact via raw hex for atmospheres */
+:root {
+  --hex-bg: #050505;
+  --hex-bg2: #0b0809;
+  --hex-crimson: #300508;
+  --hex-darkred: #52080d;
+  --hex-red: #ff1e2d;
+  --hex-glow: #ff3045;
+  --glass-white: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--hex-bg);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+
+  ::selection {
+    background: var(--hex-red);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--hex-red);
+    outline-offset: 3px;
+  }
+}
+
+@property --lx { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
+@property --ly { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --lp { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* ---------- Liquid crystal material ----------
+   One quiet dark pane, one refractive edge, one cursor-tracked highlight.
+   No permanent animation on the surface: nothing repaints while scrolling. */
+@utility liquid {
+  position: relative;
+  isolation: isolate;
+  --lx: 50%;
+  --ly: 0%;
+  --lp: 0;
+  background:
+    radial-gradient(
+      70% 65% at var(--lx) var(--ly),
+      rgba(255, 255, 255, calc(0.035 + 0.05 * var(--lp))) 0%,
+      transparent 64%
+    ),
+    linear-gradient(
+      156deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.012) 46%,
+      rgba(255, 255, 255, 0.022) 100%
+    ),
+    radial-gradient(130% 95% at 8% -12%, rgba(255, 48, 69, 0.075) 0%, transparent 58%),
+    rgba(8, 6, 7, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 40px rgba(255, 30, 45, calc(0.03 + 0.05 * var(--lp))),
+    0 24px 60px -34px rgba(0, 0, 0, 0.9);
+  transition:
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.5s ease,
+    --lx 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    --ly 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    --lp 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Layer 5b: soft red ambient bloom pooled inside the object */
+@utility liquid-ambient {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(75% 60% at 50% 120%, rgba(255, 30, 45, 0.12) 0%, transparent 72%);
+  opacity: calc(0.5 + 0.4 * var(--lp));
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* Specular highlight + faint chromatic split that track the cursor */
+@utility liquid-specular {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--lp);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  background:
+    radial-gradient(
+      24% 28% at var(--lx) var(--ly),
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0.06) 46%,
+      transparent 70%
+    ),
+    radial-gradient(46% 50% at calc(var(--lx) + 6%) calc(var(--ly) + 4%), rgba(255, 48, 69, 0.18) 0%, transparent 70%),
+    radial-gradient(44% 48% at calc(var(--lx) - 6%) calc(var(--ly) - 4%), rgba(60, 130, 255, 0.09) 0%, transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* Refraction rim: bends light at the edges of the crystal */
+@utility liquid-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  padding: 1px;
+  opacity: calc(0.25 + 0.75 * var(--lp));
+  background: linear-gradient(
+    calc(var(--lang, 120) * 1deg),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 48, 69, 0.22) 40%,
+    rgba(255, 255, 255, 0.015) 66%,
+    rgba(90, 150, 255, 0.1) 100%
+  );
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Reflection sweep: only alive while the pointer is on the surface */
+@utility liquid-streak {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: calc(0.35 * var(--lp));
+  background: linear-gradient(
+    100deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.08) 48%,
+    rgba(255, 90, 110, 0.05) 51%,
+    transparent 58%
+  );
+  mix-blend-mode: screen;
+  transform: translate3d(calc((var(--lx) - 50%) * 0.6), 0, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility liquid-hover {
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.13);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 0 60px rgba(255, 30, 45, 0.1),
+      0 30px 70px -36px rgba(0, 0, 0, 0.95);
+  }
+}
+
+
+
+
+@utility grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+@utility tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@utility text-glow-red {
+  text-shadow: 0 0 24px rgba(255, 48, 69, 0.55);
+}
+
+@utility label-meta {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-muted-foreground) 72%, transparent);
+}
+
+/* Editorial rule used to separate sections without a boxed border */
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.09) 18%,
+    rgba(255, 48, 69, 0.22) 50%,
+    rgba(255, 255, 255, 0.09) 82%,
+    transparent
+  );
+}
+
+@utility underline-sweep {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: var(--hex-red);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(255, 30, 45, 0.6);
+  }
+  70% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 10px rgba(255, 30, 45, 0);
+  }
+}
+
+@keyframes streak {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes signal-drop {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Mobile: lighter crystal material, no decorative excess ---------- */
+@media (max-width: 1023px), (pointer: coarse) {
+  .liquid {
+    backdrop-filter: blur(12px) saturate(140%);
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 16px 34px -24px rgba(0, 0, 0, 0.9);
+  }
+
+  .liquid-streak,
+  .liquid-specular,
+  .liquid-rim {
+    display: none;
+  }
+
+  .liquid-ambient {
+    opacity: 0.42;
+  }
+}
+
+
+@keyframes scroll-hint {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(280%);
+    opacity: 0;
+  }
+}
